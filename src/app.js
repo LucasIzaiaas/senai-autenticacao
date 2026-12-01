@@ -8,6 +8,7 @@ const express = require('express');
 const session = require('express-session');
 
 const { criarModelUsuario } = require('./models/usuario');
+const { criarRotasAuth } = require('./routes/auth');
 
 /**
  * @param {object} opcoes
@@ -54,7 +55,8 @@ function criarApp({ db, segredoSessao }) {
     res.redirect(req.session.usuarioId ? '/dashboard' : '/login');
   });
 
-  // Rotas (adicionadas nas próximas etapas)
+  // Rotas
+  app.use(criarRotasAuth(usuarios));
 
   // Página não encontrada
   app.use((req, res) => {
