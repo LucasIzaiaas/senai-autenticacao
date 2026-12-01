@@ -1,0 +1,215 @@
+/* ============================================================
+   Estilo das telas (cadastro, login, dashboard)
+   ============================================================ */
+
+:root {
+  --fundo: #eef1f7;
+  --cartao: #ffffff;
+  --texto: #1b2333;
+  --texto-suave: #5b6475;
+  --borda: #d5dae4;
+  --primaria: #1f3a93;
+  --primaria-escura: #162b6e;
+  --foco: #f2a900;
+  --erro: #b42318;
+  --erro-fundo: #fdecea;
+  --sucesso: #146c43;
+  --sucesso-fundo: #e6f4ec;
+  --raio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
+  background:
+    linear-gradient(180deg, var(--primaria) 0 220px, transparent 220px),
+    var(--fundo);
+}
+
+.pagina {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 72px 16px 40px;
+}
+
+/* ---------- Cartão central ---------- */
+.cartao {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  background: var(--cartao);
+  border-radius: var(--raio);
+  box-shadow: 0 12px 32px rgba(20, 30, 60, 0.12);
+}
+
+.cartao--largo {
+  max-width: 560px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.subtitulo {
+  margin: 0 0 24px;
+  color: var(--texto-suave);
+}
+
+.selo {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primaria);
+  background: #e3e9fb;
+  border-radius: 999px;
+}
+
+/* ---------- Formulários ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.dica {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+input {
+  margin-bottom: 18px;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+input:focus-visible,
+.botao:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-block;
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: var(--primaria);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.botao:hover {
+  background: var(--primaria-escura);
+}
+
+.botao--sair {
+  width: auto;
+  min-width: 140px;
+  color: var(--erro);
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.botao--sair:hover {
+  color: #fff;
+  background: var(--erro);
+}
+
+/* ---------- Mensagens ---------- */
+.alerta {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 4px solid currentColor;
+}
+
+.alerta ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.alerta--erro {
+  color: var(--erro);
+  background: var(--erro-fundo);
+}
+
+.alerta--sucesso {
+  color: var(--sucesso);
+  background: var(--sucesso-fundo);
+}
+
+/* ---------- Links e rodapé do cartão ---------- */
+a {
+  color: var(--primaria);
+  font-weight: 600;
+}
+
+.rodape-cartao {
+  margin: 20px 0 0;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ---------- Dados do dashboard ---------- */
+.dados {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 16px;
+  background: var(--fundo);
+  border-radius: 8px;
+}
+
+.dados dt {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.dados dd {
+  margin: 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  .pagina {
+    padding-top: 32px;
+  }
+
+  .cartao {
+    padding: 24px 20px;
+  }
+}
