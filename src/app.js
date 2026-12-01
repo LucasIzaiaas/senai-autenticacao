@@ -9,6 +9,8 @@ const session = require('express-session');
 
 const { criarModelUsuario } = require('./models/usuario');
 const { criarRotasAuth } = require('./routes/auth');
+const { criarRotasDashboard } = require('./routes/dashboard');
+const { criarExigirLogin } = require('./middlewares/auth');
 
 /**
  * @param {object} opcoes
@@ -57,6 +59,7 @@ function criarApp({ db, segredoSessao }) {
 
   // Rotas
   app.use(criarRotasAuth(usuarios));
+  app.use(criarRotasDashboard(criarExigirLogin(usuarios)));
 
   // Página não encontrada
   app.use((req, res) => {

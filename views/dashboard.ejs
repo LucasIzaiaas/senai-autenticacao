@@ -1,0 +1,23 @@
+<%- include('partials/topo') %>
+  <section class="cartao cartao--largo">
+    <p class="selo">Área restrita</p>
+    <h1>Olá, <%= usuario.nome %>!</h1>
+    <p class="subtitulo">Você entrou no sistema com sucesso.</p>
+
+    <dl class="dados">
+      <div>
+        <dt>E-mail</dt>
+        <dd><%= usuario.email %></dd>
+      </div>
+      <div>
+        <dt>Conta criada em</dt>
+        <dd><%= usuario.criado_em %></dd>
+      </div>
+    </dl>
+
+    <!-- Logout por POST: um link (GET) poderia ser disparado por outro site -->
+    <form method="POST" action="/logout">
+      <button class="botao botao--sair" type="submit">Sair</button>
+    </form>
+  </section>
+<%- include('partials/rodape') %>

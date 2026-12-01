@@ -1,18 +1,19 @@
 /**
- * Rotas públicas de autenticação: cadastro (signup) e login.
+ * Rotas de autenticação: cadastro (signup), login e logout.
  */
 const express = require('express');
 const { limpar, validarCadastro, validarLogin, SENHA_MINIMA } = require('../validacao');
+const { apenasVisitante } = require('../middlewares/auth');
 
 function criarRotasAuth(usuarios) {
   const router = express.Router();
 
   // ---------- Cadastro ----------
-  router.get('/cadastro', (req, res) => {
+  router.get('/cadastro', apenasVisitante, (req, res) => {
     res.render('cadastro', { titulo: 'Criar conta', dados: {}, erros: [], SENHA_MINIMA });
   });
 
-  router.post('/cadastro', (req, res) => {
+  router.post('/cadastro', apenasVisitante, (req, res) => {
     const dados = {
       nome: limpar(req.body.nome),
       email: limpar(req.body.email).toLowerCase(),
@@ -44,11 +45,11 @@ function criarRotasAuth(usuarios) {
   });
 
   // ---------- Login ----------
-  router.get('/login', (req, res) => {
+  router.get('/login', apenasVisitante, (req, res) => {
     res.render('login', { titulo: 'Entrar', email: '', erro: null });
   });
 
-  router.post('/login', (req, res, next) => {
+  router.post('/login', apenasVisitante, (req, res, next) => {
     const email = limpar(req.body.email).toLowerCase();
     const senha = typeof req.body.senha === 'string' ? req.body.senha : '';
 
@@ -70,6 +71,16 @@ function criarRotasAuth(usuarios) {
       if (erro) return next(erro);
       req.session.usuarioId = usuario.id;
       res.redirect('/dashboard');
+    });
+  });
+
+  // ---------- Logout ----------
+  router.post('/logout', (req, res, next) => {
+    // Apaga a sessão no servidor e o cookie no navegador.
+    req.session.destroy((erro) => {
+      if (erro) return next(erro);
+      res.clearCookie('sid');
+      res.redirect('/login');
     });
   });
 
