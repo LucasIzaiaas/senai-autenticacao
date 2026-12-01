@@ -36,7 +36,7 @@ Aplicação web com fluxo completo de controle de acesso:
 ### 2. Baixar o projeto e instalar as dependências
 
 ```bash
-git clone https://github.com/shoitzsx/senai-autenticacao.git
+git clone https://github.com/LucasIzaiaas/senai-autenticacao.git
 cd senai-autenticacao
 npm install
 ```
