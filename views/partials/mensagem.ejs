@@ -1,0 +1,6 @@
+<%# Mostra a mensagem de erro/sucesso, se houver. Espera { tipo, texto }. %>
+<% if (typeof mensagem !== 'undefined' && mensagem) { %>
+  <p class="alerta alerta--<%= mensagem.tipo %>" role="<%= mensagem.tipo === 'erro' ? 'alert' : 'status' %>">
+    <%= mensagem.texto %>
+  </p>
+<% } %>
