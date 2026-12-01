@@ -49,7 +49,13 @@ function criarModelUsuario(db) {
      */
     autenticar(email, senha) {
       const usuario = buscarPorEmailSql.get(email);
-      if (!usuario || !senhaConfere(senha, usuario.senha_hash, usuario.senha_salt)) {
+      if (!usuario) {
+        // Calcula um hash mesmo assim, para a resposta demorar o mesmo tempo
+        // e não revelar se o e-mail existe.
+        gerarHash(senha);
+        return null;
+      }
+      if (!senhaConfere(senha, usuario.senha_hash, usuario.senha_salt)) {
         return null;
       }
       return { id: usuario.id, nome: usuario.nome, email: usuario.email };

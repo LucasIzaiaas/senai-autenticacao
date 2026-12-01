@@ -1,8 +1,8 @@
 /**
- * Rotas públicas de autenticação: cadastro (signup).
+ * Rotas públicas de autenticação: cadastro (signup) e login.
  */
 const express = require('express');
-const { limpar, validarCadastro, SENHA_MINIMA } = require('../validacao');
+const { limpar, validarCadastro, validarLogin, SENHA_MINIMA } = require('../validacao');
 
 function criarRotasAuth(usuarios) {
   const router = express.Router();
@@ -41,6 +41,36 @@ function criarRotasAuth(usuarios) {
       texto: 'Conta criada com sucesso! Entre com seu e-mail e senha.',
     };
     res.redirect('/login');
+  });
+
+  // ---------- Login ----------
+  router.get('/login', (req, res) => {
+    res.render('login', { titulo: 'Entrar', email: '', erro: null });
+  });
+
+  router.post('/login', (req, res, next) => {
+    const email = limpar(req.body.email).toLowerCase();
+    const senha = typeof req.body.senha === 'string' ? req.body.senha : '';
+
+    const [erroValidacao] = validarLogin({ email, senha });
+    // Mesma mensagem para e-mail inexistente e senha errada: assim ninguém
+    // descobre quais e-mails estão cadastrados.
+    const usuario = erroValidacao ? null : usuarios.autenticar(email, senha);
+
+    if (!usuario) {
+      return res.status(401).render('login', {
+        titulo: 'Entrar',
+        email,
+        erro: erroValidacao || 'E-mail ou senha incorretos. Verifique os dados e tente novamente.',
+      });
+    }
+
+    // Gera uma sessão nova ao entrar (evita "fixação de sessão").
+    req.session.regenerate((erro) => {
+      if (erro) return next(erro);
+      req.session.usuarioId = usuario.id;
+      res.redirect('/dashboard');
+    });
   });
 
   return router;

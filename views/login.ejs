@@ -1,0 +1,23 @@
+<%- include('partials/topo') %>
+  <section class="cartao">
+    <h1>Entrar</h1>
+    <p class="subtitulo">Acesse sua conta com e-mail e senha.</p>
+
+    <%- include('partials/mensagem') %>
+    <% if (erro) { %>
+      <p class="alerta alerta--erro" role="alert"><%= erro %></p>
+    <% } %>
+
+    <form class="formulario" method="POST" action="/login" novalidate>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="username" value="<%= email %>" required autofocus>
+
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+
+      <button class="botao" type="submit">Entrar</button>
+    </form>
+
+    <p class="rodape-cartao">Ainda não tem conta? <a href="/cadastro">Cadastre-se</a></p>
+  </section>
+<%- include('partials/rodape') %>
