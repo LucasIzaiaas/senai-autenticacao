@@ -1,0 +1,16 @@
+# Dependências
+node_modules/
+
+# Banco de dados local (é criado automaticamente pelo script database/schema.sql)
+data/*.db
+data/*.db-*
+
+# Variáveis de ambiente
+.env
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

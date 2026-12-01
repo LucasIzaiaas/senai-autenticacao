@@ -1,0 +1,16 @@
+{
+  "name": "senai-autenticacao",
+  "version": "1.0.0",
+  "description": "Sistema de autenticação com cadastro, login, área restrita (dashboard) e logout — Desafio Prático SENAI",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node src/database/init.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
